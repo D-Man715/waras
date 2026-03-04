@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Heidi Wara — Leo ♌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #D4A017;
+      --gold-light: #F5C842;
+      --gold-pale: #FFF3C4;
+      --ember: #C94C1A;
+      --deep: #0D0604;
+      --dark-brown: #1A0E06;
+      --mane: #8B3A00;
+      --cream: #FDF6E3;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--deep);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 18px; height: 18px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      position: fixed; pointer-events: none;
+      transform: translate(-50%,-50%);
+      transition: transform .1s ease, background .2s;
+      z-index: 9999;
+      mix-blend-mode: difference;
+    }
+    .cursor-dot {
+      width: 5px; height: 5px;
+      background: var(--gold-light);
+      border-radius: 50%;
+      position: fixed; pointer-events: none;
+      transform: translate(-50%,-50%);
+      z-index: 9999;
+    }
+
+    /* Background fire particles */
+    .bg-canvas {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .spark {
+      position: absolute;
+      bottom: -10px;
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      animation: rise linear infinite;
+      opacity: 0;
+    }
+    @keyframes rise {
+      0%   { transform: translateY(0) scale(1);   opacity: .8; }
+      60%  { opacity: .4; }
+      100% { transform: translateY(-100vh) scale(0); opacity: 0; }
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 4rem;
+      height: 80px;
+      background: linear-gradient(180deg, rgba(13,6,4,.98) 0%, rgba(13,6,4,.85) 100%);
+      border-bottom: 1px solid rgba(212,160,23,.25);
+      backdrop-filter: blur(10px);
+    }
+
+    nav::before {
+      content: '';
+      position: absolute; bottom: -1px; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: .8rem;
+      text-decoration: none;
+    }
+    .nav-logo .sign {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 2rem;
+      color: var(--gold-light);
+      text-shadow: 0 0 20px rgba(245,200,66,.6);
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    @keyframes pulse-glow {
+      0%,100% { text-shadow: 0 0 20px rgba(245,200,66,.5); }
+      50%      { text-shadow: 0 0 35px rgba(245,200,66,.9), 0 0 60px rgba(201,76,26,.4); }
+    }
+    .nav-logo .name-group { display: flex; flex-direction: column; line-height: 1; }
+    .nav-logo .first-name {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: .85rem; letter-spacing: .2em;
+      color: var(--gold);
+    }
+    .nav-logo .last-name {
+      font-size: .7rem; letter-spacing: .35em;
+      color: rgba(212,160,23,.65);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: .95rem; letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(253,246,227,.6);
+      position: relative;
+      padding-bottom: 4px;
+      transition: color .3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width .3s ease;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      padding: .55rem 1.6rem;
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: .7rem !important;
+      letter-spacing: .2em !important;
+      border-radius: 2px;
+      transition: background .3s, color .3s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--deep) !important;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 2rem 4rem;
+      overflow: hidden;
+    }
+
+    /* Lion SVG illustration */
+    .lion-emblem {
+      width: 220px; height: 220px;
+      margin-bottom: 2rem;
+      animation: float 6s ease-in-out infinite;
+      filter: drop-shadow(0 0 30px rgba(212,160,23,.5));
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-18px); }
+    }
+
+    .hero-date {
+      font-size: .8rem; letter-spacing: .5em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+      opacity: 0; animation: fadeUp .8s .3s forwards;
+    }
+    .hero-name {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(2.2rem, 6vw, 5rem);
+      font-weight: 900; line-height: 1.1;
+      background: linear-gradient(135deg, var(--gold-pale), var(--gold-light), var(--gold), var(--ember));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0; animation: fadeUp .8s .5s forwards;
+    }
+    .hero-subtitle {
+      margin-top: 1.2rem;
+      font-size: 1.3rem; font-style: italic;
+      color: rgba(253,246,227,.7);
+      letter-spacing: .05em;
+      opacity: 0; animation: fadeUp .8s .7s forwards;
+    }
+    .hero-divider {
+      margin: 2rem auto;
+      width: 140px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0; animation: fadeUp .8s .9s forwards;
+    }
+    .hero-traits {
+      display: flex; gap: 2.5rem;
+      opacity: 0; animation: fadeUp .8s 1.1s forwards;
+    }
+    .trait {
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+    }
+    .trait-icon { font-size: 1.8rem; }
+    .trait-label {
+      font-size: .7rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .trait-value { font-style: italic; color: rgba(253,246,227,.75); font-size: .95rem; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Radial glow behind hero */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(212,160,23,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* SECTION CARDS */
+    .section {
+      position: relative; z-index: 1;
+      padding: 6rem 4rem;
+    }
+    .section-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.8rem; text-align: center;
+      color: var(--gold-light);
+      margin-bottom: .5rem;
+      text-shadow: 0 0 20px rgba(245,200,66,.3);
+    }
+    .section-line {
+      width: 80px; height: 2px; margin: 0 auto 3rem;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem; max-width: 1100px; margin: 0 auto;
+    }
+    .card {
+      background: linear-gradient(145deg, rgba(26,14,6,.9), rgba(13,6,4,.95));
+      border: 1px solid rgba(212,160,23,.2);
+      border-radius: 4px;
+      padding: 2.2rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, border-color .3s;
+    }
+    .card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(212,160,23,.5); }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .card-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: .85rem; letter-spacing: .15em;
+      color: var(--gold); margin-bottom: .8rem;
+    }
+    .card-text { font-size: 1rem; line-height: 1.8; color: rgba(253,246,227,.75); font-style: italic; }
+
+    /* ASTRO WHEEL */
+    .wheel-section {
+      display: flex; align-items: center; justify-content: center;
+      gap: 5rem; flex-wrap: wrap;
+      padding: 5rem 4rem;
+      position: relative; z-index: 1;
+    }
+    .wheel-container {
+      position: relative; width: 280px; height: 280px;
+    }
+    .wheel-svg { width: 100%; height: 100%; animation: spin 40s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .wheel-center {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      font-size: 4rem;
+      filter: drop-shadow(0 0 15px rgba(212,160,23,.8));
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    .wheel-info { max-width: 380px; }
+    .wheel-info h3 {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.4rem; color: var(--gold-light); margin-bottom: 1.5rem;
+    }
+    .planet-row {
+      display: flex; align-items: center; gap: 1rem;
+      padding: .6rem 0; border-bottom: 1px solid rgba(212,160,23,.1);
+    }
+    .planet-icon { font-size: 1.4rem; width: 30px; text-align: center; }
+    .planet-name { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); width: 90px; }
+    .planet-desc { font-style: italic; color: rgba(253,246,227,.65); font-size: .9rem; }
+
+    /* QUOTE BAND */
+    .quote-band {
+      position: relative; z-index: 1;
+      background: linear-gradient(135deg, rgba(139,58,0,.25), rgba(201,76,26,.15), rgba(212,160,23,.1));
+      border-top: 1px solid rgba(212,160,23,.2);
+      border-bottom: 1px solid rgba(212,160,23,.2);
+      padding: 4rem 2rem; text-align: center;
+      overflow: hidden;
+    }
+    .quote-band::before {
+      content: '♌';
+      position: absolute; font-size: 18rem;
+      color: rgba(212,160,23,.04);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .quote-text {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(1.2rem, 3vw, 2.2rem);
+      color: var(--gold-pale);
+      max-width: 780px; margin: 0 auto;
+      line-height: 1.6;
+      text-shadow: 0 0 30px rgba(212,160,23,.3);
+    }
+    .quote-author {
+      margin-top: 1.5rem; font-style: italic;
+      letter-spacing: .3em; font-size: .85rem;
+      color: rgba(212,160,23,.7);
+    }
+
+    /* FOOTER */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center; padding: 3rem 2rem;
+      border-top: 1px solid rgba(212,160,23,.15);
+    }
+    footer p {
+      font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(212,160,23,.4);
+    }
+    footer span { color: var(--gold); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--deep); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Spark particles -->
+  <div class="bg-canvas" id="bgCanvas"></div>
+
+  <!-- ====== NAV ====== -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <span class="sign">♌</span>
+      <div class="name-group">
+        <span class="first-name">Heidi Wara</span>
+        <span class="last-name">Sanga Llusco</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#esencia">Esencia</a></li>
+      <li><a href="#fortalezas">Fortalezas</a></li>
+      <li><a href="#astros">Astros</a></li>
+      <li><a href="#destino" class="nav-cta">Destino</a></li>
+    </ul>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero" id="inicio">
+    <!-- Leo Lion SVG -->
+    <svg class="lion-emblem" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Mane petals -->
+      <g opacity="0.85">
+        <ellipse cx="100" cy="50" rx="14" ry="28" fill="#C94C1A" transform="rotate(0 100 100)"/>
+        <ellipse cx="100" cy="50" rx="14" ry="28" fill="#D4A017" transform="rotate(45 100 100)"/>
+        <ellipse cx="100" cy="50" rx="14" ry="28" fill="#C94C1A" transform="rotate(90 100 100)"/>
+        <ellipse cx="100" cy="50" rx="14" ry="28" fill="#D4A017" transform="rotate(135 100 100)"/>
+        <ellipse cx="100" cy="50" rx="14" ry="28" fill="#C94C1A" transform="rotate(180 100 100)"/>
+        <ellipse cx="100" cy="50" rx="14" ry="28" fill="#D4A017" transform="rotate(225 100 100)"/>
+        <ellipse cx="100" cy="50" rx="14" ry="28" fill="#C94C1A" transform="rotate(270 100 100)"/>
+        <ellipse cx="100" cy="50" rx="14" ry="28" fill="#D4A017" transform="rotate(315 100 100)"/>
+      </g>
+      <!-- Head -->
+      <circle cx="100" cy="100" r="42" fill="#8B3A00"/>
+      <circle cx="100" cy="100" r="36" fill="#A04800"/>
+      <!-- Face -->
+      <ellipse cx="100" cy="108" rx="22" ry="18" fill="#C47A3A"/>
+      <!-- Eyes -->
+      <ellipse cx="88" cy="94" rx="7" ry="7.5" fill="#FDF6E3"/>
+      <ellipse cx="112" cy="94" rx="7" ry="7.5" fill="#FDF6E3"/>
+      <circle cx="89" cy="94" r="4.5" fill="#1A0E06"/>
+      <circle cx="113" cy="94" r="4.5" fill="#1A0E06"/>
+      <circle cx="91" cy="92" r="1.5" fill="white"/>
+      <circle cx="115" cy="92" r="1.5" fill="white"/>
+      <!-- Nose -->
+      <path d="M97 105 Q100 108 103 105" stroke="#5C2800" stroke-width="1.5" fill="#8B3A00" stroke-linecap="round"/>
+      <!-- Mouth -->
+      <path d="M93 111 Q100 118 107 111" stroke="#5C2800" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Ears -->
+      <path d="M72 75 L65 58 L82 68 Z" fill="#8B3A00"/>
+      <path d="M128 75 L135 58 L118 68 Z" fill="#8B3A00"/>
+      <!-- Crown accent -->
+      <path d="M82 70 L100 56 L118 70" stroke="#D4A017" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <p class="hero-date">23 Julio – 22 Agosto &nbsp;·&nbsp; Fuego Fijo &nbsp;·&nbsp; ♌</p>
+    <h1 class="hero-name">Heidi Wara<br/>Sanga Llusco</h1>
+    <p class="hero-subtitle">Hija del Sol &mdash; Reina de su propio reino</p>
+    <div class="hero-divider"></div>
+    <div class="hero-traits">
+      <div class="trait">
+        <span class="trait-icon">🔥</span>
+        <span class="trait-label">Elemento</span>
+        <span class="trait-value">Fuego</span>
+      </div>
+      <div class="trait">
+        <span class="trait-icon">☀️</span>
+        <span class="trait-label">Regente</span>
+        <span class="trait-value">El Sol</span>
+      </div>
+      <div class="trait">
+        <span class="trait-icon">👑</span>
+        <span class="trait-label">Modalidad</span>
+        <span class="trait-value">Fijo</span>
+      </div>
+      <div class="trait">
+        <span class="trait-icon">💛</span>
+        <span class="trait-label">Color</span>
+        <span class="trait-value">Dorado</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== QUOTE BAND ====== -->
+  <div class="quote-band">
+    <p class="quote-text">"No pido permiso para brillar —<br/>mi luz es el lenguaje que el universo entiende."</p>
+    <p class="quote-author">— Heidi Wara &nbsp;·&nbsp; Leo ♌</p>
+  </div>
+
+  <!-- ====== ESENCIA ====== -->
+  <section class="section" id="esencia">
+    <h2 class="section-title">Esencia Leo</h2>
+    <div class="section-line"></div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🦁</div>
+        <div class="card-title">El Corazón del León</div>
+        <p class="card-text">Heidi Wara lleva en su interior la valentía del rey de la selva. Enfrenta cada desafío con dignidad y generosidad sin límite, pues sabe que su fortaleza no intimida, sino que protege.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">☀️</div>
+        <div class="card-title">Hija del Sol</div>
+        <p class="card-text">Regida por el Sol —el astro del que derivan todos los planetas— su presencia ilumina cualquier espacio que habita. Su energía es cálida, radiante y capaz de despertar lo mejor en quienes la rodean.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔥</div>
+        <div class="card-title">Fuego Eterno</div>
+        <p class="card-text">Como signo de Fuego Fijo, su pasión no se apaga con facilidad. Una vez que Heidi Wara se compromete con algo —un sueño, una persona, una causa— arde con constancia y devoción inquebrantable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FORTALEZAS ====== -->
+  <section class="section" id="fortalezas" style="background: linear-gradient(180deg, transparent, rgba(139,58,0,.08), transparent);">
+    <h2 class="section-title">Dones &amp; Fortalezas</h2>
+    <div class="section-line"></div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">✨</div>
+        <div class="card-title">Carisma Natural</div>
+        <p class="card-text">Su magnetismo es innato. Las personas gravitan hacia ella porque transmite confianza y autenticidad en cada gesto, en cada palabra.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌟</div>
+        <div class="card-title">Creatividad Ardiente</div>
+        <p class="card-text">Leo gobierna el arte y la autoexpresión. Wara Heydi posee una imaginación que convierte lo ordinario en extraordinario con su toque único.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💪</div>
+        <div class="card-title">Liderazgo Nato</div>
+        <p class="card-text">No busca el poder por ambición, sino que el liderazgo llega a ella porque inspira. Sabe motivar, defender a los suyos y marcar el camino.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💛</div>
+        <div class="card-title">Generosidad de Alma</div>
+        <p class="card-text">Su corazón es tan vasto como su signo es orgulloso. Comparte su tiempo, su amor y su energía sin esperar nada a cambio —ese es su verdadero poder.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏆</div>
+        <div class="card-title">Determinación Real</div>
+        <p class="card-text">Una vez que fija sus ojos en una meta, nada la detiene. La persistencia de Fuego Fijo convierte sus sueños en victorias tangibles y duraderas.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌺</div>
+        <div class="card-title">Lealtad Inquebrantable</div>
+        <p class="card-text">Quienes ganan la confianza de Wara Heydi tienen una aliada para toda la vida. Su lealtad es tan feroz como la protección de una leona a su manada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ASTROS ====== -->
+  <section class="wheel-section" id="astros">
+    <div class="wheel-container">
+      <svg class="wheel-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer ring -->
+        <circle cx="100" cy="100" r="95" stroke="rgba(212,160,23,0.3)" stroke-width="1"/>
+        <circle cx="100" cy="100" r="80" stroke="rgba(212,160,23,0.15)" stroke-width="0.5"/>
+        <!-- Zodiac ticks -->
+        <g stroke="rgba(212,160,23,0.5)" stroke-width="1">
+          <line x1="100" y1="5"  x2="100" y2="18"/>
+          <line x1="100" y1="5"  x2="100" y2="18" transform="rotate(30  100 100)"/>
+          <line x1="100" y1="5"  x2="100" y2="18" transform="rotate(60  100 100)"/>
+          <line x1="100" y1="5"  x2="100" y2="18" transform="rotate(90  100 100)"/>
+          <line x1="100" y1="5"  x2="100" y2="18" transform="rotate(120 100 100)"/>
+          <line x1="100" y1="5"  x2="100" y2="18" transform="rotate(150 100 100)"/>
+          <line x1="100" y1="5"  x2="100" y2="18" transform="rotate(180 100 100)"/>
+          <line x1="100" y1="5"  x2="100" y2="18" transform="rotate(210 100 100)"/>
+          <line x1="100" y1="5"  x2="100" y2="18" transform="rotate(240 100 100)"/>
+          <line x1="100" y1="5"  x2="100" y2="18" transform="rotate(270 100 100)"/>
+          <line x1="100" y1="5"  x2="100" y2="18" transform="rotate(300 100 100)"/>
+          <line x1="100" y1="5"  x2="100" y2="18" transform="rotate(330 100 100)"/>
+        </g>
+        <!-- Glow arc -->
+        <path d="M 100 5 A 95 95 0 0 1 195 100" stroke="rgba(212,160,23,0.6)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="wheel-center">♌</div>
+    </div>
+
+    <div class="wheel-info">
+      <h3>Los Astros Hablan</h3>
+      <div class="planet-row">
+        <span class="planet-icon">☀️</span>
+        <span class="planet-name">Sol</span>
+        <span class="planet-desc">Identidad, vitalidad y propósito de vida</span>
+      </div>
+      <div class="planet-row">
+        <span class="planet-icon">🌙</span>
+        <span class="planet-name">Luna</span>
+        <span class="planet-desc">Emociones profundas y mundo interior</span>
+      </div>
+      <div class="planet-row">
+        <span class="planet-icon">☿</span>
+        <span class="planet-name">Mercurio</span>
+        <span class="planet-desc">Mente brillante y expresión elocuente</span>
+      </div>
+      <div class="planet-row">
+        <span class="planet-icon">♀</span>
+        <span class="planet-name">Venus</span>
+        <span class="planet-desc">Amor, belleza y atracción magnética</span>
+      </div>
+      <div class="planet-row">
+        <span class="planet-icon">♂</span>
+        <span class="planet-name">Marte</span>
+        <span class="planet-desc">Pasión, coraje y fuerza de voluntad</span>
+      </div>
+      <div class="planet-row">
+        <span class="planet-icon">♃</span>
+        <span class="planet-name">Júpiter</span>
+        <span class="planet-desc">Expansión, abundancia y sabiduría</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== DESTINO ====== -->
+  <section class="section" id="destino">
+    <h2 class="section-title">Tu Destino, Wara Heydi</h2>
+    <div class="section-line"></div>
+    <div style="max-width:700px; margin:0 auto; text-align:center;">
+      <p style="font-size:1.2rem; line-height:2; color:rgba(253,246,227,.8); font-style:italic; margin-bottom:2rem;">
+        Las estrellas que formaron a <strong style="color:var(--gold)">Heidi Wara Sanga Llusco</strong> 
+        no lo hicieron al azar. Cada rasgo, cada pasión, cada don que llevas dentro es el lenguaje 
+        del cosmos escribiendo su obra maestra. <br/><br/>
+        El Sol —tu regente— nunca pide permiso para salir. 
+        Tú tampoco lo necesitas. Tu camino ya está trazado en luz.
+      </p>
+      <div style="display:flex; justify-content:center; gap:3rem; flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div style="font-size:2.5rem; margin-bottom:.5rem;">♌</div>
+          <div style="font-size:.7rem; letter-spacing:.3em; color:var(--gold); text-transform:uppercase;">Signo Solar</div>
+          <div style="font-style:italic; color:rgba(253,246,227,.7);">Leo</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:2.5rem; margin-bottom:.5rem;">🌞</div>
+          <div style="font-size:.7rem; letter-spacing:.3em; color:var(--gold); text-transform:uppercase;">Planeta Regente</div>
+          <div style="font-style:italic; color:rgba(253,246,227,.7);">El Sol</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:2.5rem; margin-bottom:.5rem;">💎</div>
+          <div style="font-size:.7rem; letter-spacing:.3em; color:var(--gold); text-transform:uppercase;">Piedra</div>
+          <div style="font-style:italic; color:rgba(253,246,227,.7);">Peridoto &amp; Rubí</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <p>Creado con amor para <span>Heidi Wara Sanga Llusco</span> &nbsp;·&nbsp; Leo ♌ &nbsp;·&nbsp; Hija del Sol</p>
+  </footer>
+
+  <script>
+    // Cursor
+    const cursor = document.getElementById('cursor');
+    const dot = document.getElementById('cursorDot');
+    let mx = 0, my = 0, cx = 0, cy = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function animCursor() {
+      cx += (mx - cx) * .12; cy += (my - cy) * .12;
+      cursor.style.left = cx + 'px'; cursor.style.top = cy + 'px';
+      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+      requestAnimationFrame(animCursor);
+    })();
+
+    // Sparks
+    const canvas = document.getElementById('bgCanvas');
+    function makeSpark() {
+      const s = document.createElement('div');
+      s.className = 'spark';
+      s.style.left = Math.random() * 100 + '%';
+      const dur = 4 + Math.random() * 6;
+      const delay = Math.random() * 8;
+      s.style.animationDuration = dur + 's';
+      s.style.animationDelay = delay + 's';
+      s.style.width = s.style.height = (2 + Math.random() * 3) + 'px';
+      s.style.background = Math.random() > .5 ? '#F5C842' : '#C94C1A';
+      canvas.appendChild(s);
+      setTimeout(() => s.remove(), (dur + delay) * 1000);
+    }
+    setInterval(makeSpark, 300);
+    for (let i = 0; i < 20; i++) makeSpark();
+
+    // Smooth intersection observer for cards
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => {
+            e.target.style.opacity = '1';
+            e.target.style.transform = 'translateY(0)';
+          }, i * 80);
+        }
+      });
+    }, { threshold: .1 });
+
+    document.querySelectorAll('.card').forEach(c => {
+      c.style.opacity = '0';
+      c.style.transform = 'translateY(30px)';
+      c.style.transition = 'opacity .6s ease, transform .6s ease, border-color .3s';
+      observer.observe(c);
+    });
+  </script>
+</body>
+</html>
